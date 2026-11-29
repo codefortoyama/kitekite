@@ -120,8 +120,16 @@ push後 1〜2分で https://codefortoyama.github.io/kitekite/ に反映されま
 
 ### AIおすすめ情報の収集・公開
 
-- 収集元は富山空港公式サイトの[RSS](https://www.toyama-airport.jp/feed/)です。直近45日以内の情報から最大3件の候補を作ります。
-- GitHub Actionsが週1回、`tripplanner` と同じ `ASSISTANT_*` 設定でOpenAI互換のChat Completions APIを呼び、見出し・要約候補を生成します。APIへ送るのは公式RSSの記事名・抜粋・URLだけで、サイト訪問者の情報は送信しません。
+- 収集元は次の公式サイトです。直近45日以内の情報を取得し、**富山空港に関連する記事だけ**をAIに渡します。
+  - 富山空港公式サイト（RSS）
+  - とやま観光ナビ（新着情報）
+  - 富山県（新着情報）
+  - 富山市観光協会（RSS）
+  - 富山市（RSS）
+  - 砺波市（RSS）
+- `scripts/collect-ai-topics.mjs` の `SOURCES` に追加すると、他の市町村・観光協会も対象にできます。HTMLページを追加する場合は、そのページ用のパーサーが必要です。
+- 空港関連の判定は「富山空港」「羽田便」「台北便」「空港連絡バス」などのキーワードで行います。小松空港・能登空港など他空港だけの話題は除外します。
+- GitHub Actionsが週1回、`tripplanner` と同じ `ASSISTANT_*` 設定でOpenAI互換のChat Completions APIを呼び、見出し・要約候補を生成します。APIへ送るのは選別後の記事名・抜粋・URLだけで、サイト訪問者の情報は送信しません。
 - 候補は `js/ai-topics.js` の変更を含む**Pull Request**として作成されます。自動マージ・自動公開はしません。担当者が内容・条件・日付・出典を確認し、PRをマージして初めてカルーセルに表示されます。
 - 自動収集を有効にするには、GitHubリポジトリの **Settings → Secrets and variables → Actions** に設定します。
   - Secret `ASSISTANT_API_KEY`（または `OPENCODE_GO_API_KEY`）: AIサービスのAPIキー
@@ -129,6 +137,7 @@ push後 1〜2分で https://codefortoyama.github.io/kitekite/ に反映されま
   - Variable `ASSISTANT_MODEL`: 未設定時は `deepseek-v4.1-flash`
   - Variable `ASSISTANT_TIMEOUT_SEC` / `ASSISTANT_SESSION_HEADER`: 未設定時は `30` / `x-opencode-session`。セッションヘッダー不要のAPIでは `ASSISTANT_SESSION_HEADER=none`
 - API設定がない場合は候補生成をスキップします。掲載から45日を過ぎた話題はカルーセルに表示しません。
+- 収集結果の確認だけを行う場合: `AI_TOPIC_DRY_RUN=1 node scripts/collect-ai-topics.mjs`（AIには送信せず、抽出された記事を表示）
 - `tripplanner/.env.example` はOpenCode Goを例示していますが、コーディングエージェント向けAPIのため、一般公開サイトで使う場合は提供元の利用条件・上限を確認してください。別のOpenAI互換APIへ切り替える場合は、上記のURL・モデル・ヘッダーを設定します。
 
 ## 5. 投稿の運用フロー

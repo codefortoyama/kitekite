@@ -1175,7 +1175,7 @@
 
       const sourceLine = document.createElement("p");
       sourceLine.className = "hero-topic-source";
-      sourceLine.append("出典：");
+      sourceLine.append("出典：" + (topic.sourceName ? topic.sourceName + "／" : ""));
       const link = document.createElement("a");
       link.href = topic.sourceUrl;
       link.target = "_blank";
