@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate review candidates from official airport RSS
+      - name: Generate review candidates from official sources
         id: collect
         env:
           ASSISTANT_BASE_URL: ${{ vars.ASSISTANT_BASE_URL || 'https://opencode.ai/inference/go/openai/v1' }}
@@ -45,7 +45,7 @@ jobs:
           commit-message: "chore: prepare AI airport topic candidates"
           title: "AIおすすめ情報の掲載候補を確認"
           body: |
-            富山空港の公式RSSをAIで要約した掲載候補です。
+            富山空港・とやま観光ナビ・富山県・観光協会・市町村の公式情報から、富山空港に関連する記事だけをAIで要約した掲載候補です。
 
             公開前に、事実・対象条件・掲載日・出典リンクを確認してください。
             このPRは自動マージされません。承認してマージするとトップのカルーセルに掲載されます。
