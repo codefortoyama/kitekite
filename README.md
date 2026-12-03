@@ -129,7 +129,7 @@ push後 1〜2分で https://codefortoyama.github.io/kitekite/ に反映されま
   - 砺波市（RSS）
 - `scripts/collect-ai-topics.mjs` の `SOURCES` に追加すると、他の市町村・観光協会も対象にできます。HTMLページを追加する場合は、そのページ用のパーサーが必要です。
 - 空港関連の判定は「富山空港」「羽田便」「台北便」「空港連絡バス」などのキーワードで行います。小松空港・能登空港など他空港だけの話題は除外します。
-- GitHub Actionsが週1回、`tripplanner` と同じ `ASSISTANT_*` 設定でOpenAI互換のChat Completions APIを呼び、見出し・要約候補を生成します。APIへ送るのは選別後の記事名・抜粋・URLだけで、サイト訪問者の情報は送信しません。
+- GitHub Actionsが毎日1回（日本時間11時頃）、`tripplanner` と同じ `ASSISTANT_*` 設定でOpenAI互換のChat Completions APIを呼び、見出し・要約候補を生成します。APIへ送るのは選別後の記事名・抜粋・URLだけで、サイト訪問者の情報は送信しません。
 - 候補は `js/ai-topics.js` の変更を含む**Pull Request**として作成されます。自動マージ・自動公開はしません。担当者が内容・条件・日付・出典を確認し、PRをマージして初めてカルーセルに表示されます。
 - 自動収集を有効にするには、GitHubリポジトリの **Settings → Secrets and variables → Actions** に設定します。
   - Secret `ASSISTANT_API_KEY`（または `OPENCODE_GO_API_KEY`）: AIサービスのAPIキー
