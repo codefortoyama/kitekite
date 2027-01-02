@@ -1,30 +1,30 @@
 /** AI-generated topic candidates from official Toyama sources. Review before merging. */
 const AI_TOPICS = [
   {
-    "id": "361fdc9d02200cb0",
-    "title": "富山空港到着で飛騨・高山へのタクシー助成",
-    "summary": "富山空港到着便の利用者を対象に、富山県内から飛騨市・高山市までのタクシー料金を助成。対象条件は記事で確認。",
+    "id": "b9625562c9db368e",
+    "title": "TOYAMA ONE Wallet新規会員登録を再開",
+    "summary": "12月26日のデバイス認証機能を搭載したバージョンアップに合わせ、TOYAMA ONE Walletの新規会員登録が再開。とやまMY AIRPORT CLUBとの連携も可能になりました。",
     "sourceName": "富山空港",
-    "sourceTitle": "富山県内から飛騨・高山へ！ 🚕タクシー🚕でお得に旅しよう！",
-    "sourceUrl": "https://www.toyama-airport.jp/8474",
-    "publishedAt": "2026-11-26"
+    "sourceTitle": "【とやまMY AIRPORT CLUB】TOYAMA ONE Walletのバージョンアップと新規会員登録の再開",
+    "sourceUrl": "https://www.toyama-airport.jp/6462",
+    "publishedAt": "2026-12-28"
   },
   {
-    "id": "c8b5d49e5ed89b91",
-    "title": "富山－台北便再開記念10,000円OFF",
-    "summary": "チャイナエアライン公式HPで航空券購入時、プロモーションコード「HAPPYTOY」を入力すると特別割引が適用。富山－台北便運航再開記念。",
+    "id": "acd615d391747933",
+    "title": "ANA乗継キャンペーン（1/8〜2/28搭乗分）",
+    "summary": "ANA国内線を同日2区間以上乗り継ぐと、抽選で合計192名に国内線乗継往復航空券や全国の名産品をプレゼント。応募受付は2026年12月11日〜2027年2月28日です。",
     "sourceName": "富山空港",
-    "sourceTitle": "【実施中！】チャイナエアライン 富山－台北便運航再開記念「10,000円OFF」キャンペーン",
-    "sourceUrl": "https://www.toyama-airport.jp/8501",
-    "publishedAt": "2026-11-24"
+    "sourceTitle": "「ANA・航空乗継利用促進協議会共同　乗継キャンペーン」のご案内",
+    "sourceUrl": "https://www.toyama-airport.jp/8588",
+    "publishedAt": "2026-12-08"
   },
   {
-    "id": "3b611b2776e362a8",
-    "title": "羽田便搭乗キャッシュバック",
-    "summary": "2026年11月スタート。富山－羽田便の搭乗回数に応じて、先着で最大10万円をキャッシュバック。",
+    "id": "550b86360c0689ab",
+    "title": "富山空港利用でレンタカー乗り捨て無料",
+    "summary": "富山空港到着便を利用し、1週間以内に富山市内で借りたレンタカーを高山市内で返却すると乗り捨て料金が無料。対象はトヨタレンタカー富山空港店です。",
     "sourceName": "富山空港",
-    "sourceTitle": "【2026年11月スタート！】羽田便搭乗キャッシュバックキャンペーンのご案内",
-    "sourceUrl": "https://www.toyama-airport.jp/8409",
-    "publishedAt": "2026-10-28"
+    "sourceTitle": "富山県内から高山へ！ 🚗レンタカー🚗乗り捨て料金が無料になります！",
+    "sourceUrl": "https://www.toyama-airport.jp/8531",
+    "publishedAt": "2026-12-01"
   }
 ];
